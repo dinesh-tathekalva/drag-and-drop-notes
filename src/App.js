@@ -1,23 +1,46 @@
-import logo from './logo.svg';
-import './App.css';
+import {useState} from "react";
+import "./App.css";
+import Notes from "./components/notes";
 
 function App() {
+  const [notes, setNotes] = useState([
+    {
+      id: 1,
+      text: "Notes 1",
+    },
+    {
+      id: 2,
+      text: "Notes 2",
+    },
+  ]);
+
+  const [note, setNote] = useState("");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "5px",
+          marginTop: "30px",
+        }}
+      >
+        <input
+          type="text"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+        <button
+          onClick={() => {
+            setNotes([...notes, {id: notes.length + 1, text: note}]);
+            setNote("");
+          }}
         >
-          Learn React
-        </a>
-      </header>
+          Add Note
+        </button>
+      </div>
+      <Notes notes={notes} setNotes={setNotes} />
     </div>
   );
 }
